@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ujian/controller/detailmakanan_controller.dart';
+import 'package:ujian/routes.dart';
 
 class DetailMakananPage extends StatelessWidget {
-  
   const DetailMakananPage({super.key});
 
   @override
@@ -12,17 +12,22 @@ class DetailMakananPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title:Text("Detail Makanan"),
+        title: const Text("Detail Makanan"),
         backgroundColor: Colors.orange.shade700,
         foregroundColor: Colors.white,
       ),
-      body: Container(
+      body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.network(controller.gambarMakanan, width: 400, height: 300,),
+            Image.network(
+              controller.gambarMakanan,
+              width: double.infinity,
+              height: 280,
+              fit: BoxFit.cover,
+            ),
             Padding(
-              padding:EdgeInsets.all(16.0),
+              padding: const EdgeInsets.all(16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -31,52 +36,69 @@ class DetailMakananPage extends StatelessWidget {
                     children: [
                       Text(
                         controller.namaMakanan,
-                        style:TextStyle(
+                        style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       Text(
-                        controller.hargaMakanan,
-                        style:TextStyle(
+                        "Rp ${controller.hargaMakanan}",
+                        style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: 12),
+                  const SizedBox(height: 12),
                   Row(
                     children: [
-                      Text(
+                      const Text(
                         "Rating :",
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(width: 6),
+                      const SizedBox(width: 6),
                       Text(
                         controller.ratingMakanan,
-                        style:TextStyle(
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],
                   ),
-                 SizedBox(height: 24),
-                  Text(
+                  const SizedBox(height: 24),
+                  const Text(
                     "Deskripsi",
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   Text(
                     controller.deskripsiMakanan,
                     style: TextStyle(
                       fontSize: 14,
                       color: Colors.grey.shade800,
                       height: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Get.toNamed(
+                          Routes.hitungPage,
+                          arguments: Get.arguments,
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.orange.shade700,
+                        foregroundColor: Colors.white,
+                      ),
+                      child: const Text("Beli Sekarang"),
                     ),
                   ),
                 ],

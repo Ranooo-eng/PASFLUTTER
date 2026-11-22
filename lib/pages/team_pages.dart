@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ujian/controller/team_controller.dart';
-import 'package:ujian/routes.dart'; 
+import 'package:ujian/routes.dart';
 
 class TeamPage extends StatelessWidget {
   const TeamPage({super.key});
@@ -43,9 +43,9 @@ class TeamPage extends StatelessWidget {
           itemBuilder: (context, index) {
             final team = controller.teamList[index];
             return ListTile(
-              leading: team.strBadge != null && team.strBadge!.isNotEmpty
+              leading: team.strBadge.isNotEmpty
                   ? Image.network(
-                      team.strBadge!,
+                      team.strBadge,
                       width: 50,
                       height: 50,
                       errorBuilder: (context, error, stackTrace) =>
@@ -53,12 +53,10 @@ class TeamPage extends StatelessWidget {
                     )
                   : const Icon(Icons.shield, size: 40),
               title: Text(
-                team.strTeam ?? 'Unknown Team',
+                team.strTeam,
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-              subtitle: Text(team.strSport ?? 'No Sport'),
-              
-              // Tambahkan event onTap di sini
+              subtitle: Text(team.strStadium),
               onTap: () {
                 Get.toNamed(Routes.detailTeamPage, arguments: team);
               },

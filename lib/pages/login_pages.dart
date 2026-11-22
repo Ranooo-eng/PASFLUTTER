@@ -31,7 +31,7 @@ class LoginPage extends StatelessWidget {
               TextField(
                 controller: controller.txtPassword,
                 obscureText:
-                    true, // Opsional: untuk menyembunyikan karakter password
+                    true, 
                 decoration: const InputDecoration(
                   hintText: 'Enter your password',
                 ),

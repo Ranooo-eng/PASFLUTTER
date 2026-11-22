@@ -20,7 +20,9 @@ class TeamController extends GetxController {
       errorMessage('');
 
       final response = await http.get(
-        Uri.parse('https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English_Premier_League'),
+        Uri.parse(
+          'https://www.thesportsdb.com/api/v1/json/123/search_all_teams.php?l=English%20Premier%20League',
+        ),
       );
 
       if (response.statusCode == 200) {

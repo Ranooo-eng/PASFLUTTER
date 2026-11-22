@@ -16,25 +16,17 @@ class HomePage extends StatelessWidget {
         margin: const EdgeInsets.all(10),
         child: Obx(
           () => ListView.builder(
-            scrollDirection: Axis.vertical, 
+            scrollDirection: Axis.vertical,
             itemCount: controller.listMakanan.length,
             itemBuilder: (context, index) {
               final makanan = controller.listMakanan[index];
               return InkWell(
                 onTap: () {
-                  Get.toNamed(
-                    Routes.detailMakananPage,
-                    arguments: {
-                      'namaMakanan': makanan.namaMakanan,
-                      'hargaMakanan': makanan.hargaMakanan,
-                      'imageUrl': makanan.gambarMakanan,
-                      'deskripsiMakanan': makanan.deskripsiMakanan,
-                    },
-                  );
+                  Get.toNamed(Routes.detailMakananPage, arguments: makanan);
                 },
                 child: Container(
-                  width: 150, 
-                  margin: const EdgeInsets.only(right: 10),
+                  width: 150,
+                  margin: const EdgeInsets.only(bottom: 10),
                   child: Card(
                     color: Colors.white,
                     elevation: 2,
@@ -44,7 +36,6 @@ class HomePage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                  
                         ClipRRect(
                           borderRadius: const BorderRadius.vertical(
                             top: Radius.circular(10),
@@ -71,7 +62,7 @@ class HomePage extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                makanan.hargaMakanan.toString(),
+                                "Rp ${makanan.hargaMakanan}",
                                 style: const TextStyle(
                                   color: Colors.grey,
                                   fontSize: 12,
@@ -82,8 +73,8 @@ class HomePage extends StatelessWidget {
                         ),
                       ],
                     ),
-                  )
-                )
+                  ),
+                ),
               );
             },
           ),

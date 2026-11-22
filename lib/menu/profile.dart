@@ -51,7 +51,7 @@ class ProfilePage extends StatelessWidget {
                       padding: const EdgeInsets.all(12),
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Color(0xFF00A884), // Warna hijau khas WhatsApp
+                        color: Color(0xFF00A884), 
                       ),
                       child: const Icon(
                         Icons.camera_alt,
@@ -64,7 +64,6 @@ class ProfilePage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 30),
-            // Daftar Informasi Profil
             _buildProfileItem(
               icon: Icons.person_outline,
               label: 'Nama',
@@ -72,9 +71,13 @@ class ProfilePage extends StatelessWidget {
             ),
             _buildProfileItem(
               icon: Icons.info_outline,
+              label: 'Absen',
+              value: '25',
+            ),
+            _buildProfileItem(
+              icon: Icons.info_outline,
               label: 'Kelas',
               value: '11 PPLG 1',
-              valueColor: const Color(0xFF00A884),
             ),
           ],
         ),

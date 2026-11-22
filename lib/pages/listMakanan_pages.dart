@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ujian/routes.dart';
-import 'package:ujian/controller/listmakanan_controller.dart'; 
+import 'package:ujian/controller/listmakanan_controller.dart';
 
 class ListMakananPage extends StatelessWidget {
   ListMakananPage({super.key});
@@ -30,7 +30,9 @@ class ListMakananPage extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 subtitle: Text("Rp ${makanan.hargaMakanan}"),
-                onTap: () => Get.toNamed(Routes.detailMakananPage, arguments: makanan),
+                onTap: () {
+                  Get.toNamed(Routes.detailMakananPage, arguments: makanan);
+                },
               ),
             );
           },

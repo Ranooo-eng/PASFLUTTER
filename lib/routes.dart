@@ -6,6 +6,7 @@ import 'package:ujian/pages/menuDrawer_pages.dart';
 import 'package:ujian/pages/mainMenu_pages.dart';
 import 'package:ujian/pages/team_pages.dart';
 import 'package:ujian/pages/detailTeam_pages.dart';
+import 'package:ujian/pages/hitung_pages.dart';
 
 class Routes {
   static const String loginPage = "/login";
@@ -15,6 +16,7 @@ class Routes {
   static const String mainMenuPage = "/mainMenu";
   static const String teamPage = "/team";
   static const String detailTeamPage = "/detailTeam";
+  static const String hitungPage = "/hitung";
 
   static final myPages = [
     GetPage(name: '/login', page: () => LoginPage()),
@@ -24,5 +26,6 @@ class Routes {
     GetPage(name: '/mainMenu', page: () => MainmenuPage()),
     GetPage(name: '/team', page: () => TeamPage()),
     GetPage(name: '/detailTeam', page: () => DetailTeamPage()),
+    GetPage(name: '/hitung', page: () => HitungPage()),
   ];
 }

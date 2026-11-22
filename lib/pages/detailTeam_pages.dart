@@ -5,7 +5,6 @@ import 'package:ujian/controller/detailTeam_controller.dart';
 class DetailTeamPage extends StatelessWidget {
   DetailTeamPage({super.key});
 
-
   final controller = Get.put(DetailTeamController(Get.arguments));
 
   @override
@@ -25,13 +24,13 @@ class DetailTeamPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Text(
-                  controller.team.strTeam ?? "Team Name",
+                  controller.team.strTeam,
                   style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 10),
                 Image.network(
-                  controller.team.strBadge ?? "",
+                  controller.team.strBadge,
                   height: 200,
                   width: 200,
                   fit: BoxFit.cover,
@@ -40,7 +39,7 @@ class DetailTeamPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  controller.team.idTeam ?? "",
+                  controller.team.idTeam,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -49,12 +48,12 @@ class DetailTeamPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 15),
                 Text(
-                  controller.team.strSport ?? "",
+                  controller.team.strStadium,
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  controller.team.strDescriptionEN ?? "Description",
+                  controller.team.strDescriptionEn,
                   style: const TextStyle(fontSize: 12),
                   textAlign: TextAlign.justify,
                 ),
