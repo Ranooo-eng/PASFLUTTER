@@ -27,16 +27,19 @@ class Hitung extends GetxController {
       Get.snackbar(
         "Peringatan",
         "Jumlah makanan minimal 1",
-        backgroundColor: Colors.red.shade600,
-        colorText: Colors.white,
-        snackPosition: SnackPosition.BOTTOM,
       );
       return;
     }
+
     subtotal.value = (makanan.hargaMakanan * jumlah).toDouble();
     nominalPajak.value = subtotal.value * 0.05;
     totalBayar.value = subtotal.value + nominalPajak.value;
     sudahDihitung.value = true;
+
+    Get.snackbar(
+      "Pembayaran Berhasil",
+      "Subtotal: Rp ${subtotal.value}\nPPN (5%): Rp ${nominalPajak.value}\nTotal Bayar: Rp ${totalBayar.value}",
+    );
   }
 
   @override
@@ -44,4 +47,4 @@ class Hitung extends GetxController {
     jumlahController.dispose();
     super.onClose();
   }
-} 
+}
