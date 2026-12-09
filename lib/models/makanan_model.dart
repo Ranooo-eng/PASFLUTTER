@@ -1,11 +1,13 @@
 class Makananmodel {
-  String namaMakanan;
-  int hargaMakanan;
-  String gambarMakanan;
-  String ratingMakanan;
-  String deskripsiMakanan;
+  final int id;
+  final String namaMakanan;
+  final int hargaMakanan;
+  final String gambarMakanan;
+  final String ratingMakanan;
+  final String deskripsiMakanan;
 
   Makananmodel({
+    required this.id,
     required this.namaMakanan,
     required this.hargaMakanan,
     required this.gambarMakanan,

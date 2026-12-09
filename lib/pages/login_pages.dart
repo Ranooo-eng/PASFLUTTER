@@ -20,6 +20,7 @@ class LoginPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               const SizedBox(height: 80),
+              Center(child: Image.asset('assets/logo_ig.png')),
               const SizedBox(height: 10),
 
               TextField(
